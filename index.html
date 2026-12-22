@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOC FUST IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial,sans-serif}
+header{background:#161b22;padding:20px;border-bottom:1px solid #30363d}
+h1{margin:0;color:#58a6ff;font-size:25px}
+header p{color:#8b949e;margin-bottom:0}
+nav{display:flex;gap:10px;padding:15px;background:#161b22;flex-wrap:wrap}
+button{background:#238636;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+nav button{background:#30363d}
+main{max-width:1000px;margin:25px auto;padding:15px}
+section{display:none}
+section.active{display:block}
+.card{background:#161b22;padding:20px;border:1px solid #30363d;border-radius:12px;margin-bottom:15px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;background:#0d1117;color:white;border:1px solid #30363d;border-radius:8px;font:inherit}
+textarea{min-height:100px;resize:vertical}
+.chatbox{height:350px;overflow:auto;background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:15px;margin-bottom:15px}
+.msg{padding:12px;margin:10px 0;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#1f6feb;margin-left:15%}
+.bot{background:#21262d;margin-right:10%}
+.item{padding:15px;border-bottom:1px solid #30363d}
+.item h3{color:#58a6ff}
+.small{color:#8b949e;font-size:13px}
+.danger{background:#da3633}
+.secondary{background:#30363d}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{margin:5px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌐 NOC FUST IA</h1>
+<p>Assistente de Conhecimento Técnico | Redes e Telecomunicações</p>
+</header>
+
+<nav>
+<button onclick="show('chat')">💬 Chat Técnico</button>
+<button onclick="show('base')">📚 Conhecimentos</button>
+<button onclick="show('admin')">⚙️ Administração</button>
+</nav>
+
+<main>
+
+<section id="chat" class="active">
+<div class="card">
+<h2>💬 Assistente Técnico</h2>
+<p class="small">Consulte os procedimentos cadastrados na base de conhecimento.</p>
+
+<div id="messages" class="chatbox">
+<div class="msg bot">Olá! Sou o NOC FUST IA.
+
+Digite sua dúvida sobre redes, equipamentos, comandos ou procedimentos técnicos.</div>
+</div>
+
+<select id="fabricanteChat">
+<option value="">Todos os fabricantes</option>
+<option>Datacom</option>
+<option>Huawei</option>
+<option>Nokia</option>
+<option>Fortinet</option>
+<option>Omada</option>
+<option>Outros</option>
+</select>
+
+<textarea id="perguntaChat" placeholder="Exemplo: Como verificar uma VLAN no Datacom?"></textarea>
+
+<button onclick="perguntar()">Enviar pergunta ➤</button>
+</div>
+</section>
+
+<section id="base">
+<div class="card">
+<h2>📚 Base de Conhecimento</h2>
+<input id="pesquisa" placeholder="Pesquisar dúvidas, comandos ou procedimentos..." oninput="listar()">
+<div id="lista"></div>
+</div>
+</section>
+
+<section id="admin">
+<div class="card">
+<h2>⚙️ Administração</h2>
+<p class="small">Cadastre informações para alimentar o assistente.</p>
+
+<label>Fabricante</label>
+<select id="fabricante">
+<option>Datacom</option>
+<option>Huawei</option>
+<option>Nokia</option>
+<option>Fortinet</option>
+<option>Omada</option>
+<option>Outros</option>
+</select>
+
+<label>Categoria</label>
+<select id="categoria">
+<option>Comandos CLI</option>
+<option>Troubleshooting</option>
+<option>GPON</option>
+<option>VLAN</option>
+<option>Roteamento</option>
+<option>Firewall</option>
+<option>Wi-Fi</option>
+<option>Procedimentos Gerais</option>
+</select>
+
+<label>Pergunta técnica</label>
+<input id="pergunta" placeholder="Exemplo: Como verificar uma VLAN?">
+
+<label>Resposta ou procedimento</label>
+<textarea id="resposta" placeholder="Descreva a solução passo a passo..."></textarea>
+
+<label>Comando CLI (opcional)</label>
+<textarea id="comando" placeholder="Cole o comando técnico aqui..."></textarea>
+
+<button id="salvarBtn" onclick="salvar()">➕ Adicionar conhecimento</button>
+<button class="secondary" onclick="limpar()">Limpar formulário</button>
+</div>
+
+<div class="card">
+<h2>📦 Gerenciamento da base</h2>
+<p class="small">
+Exporte o arquivo JSON para publicar as atualizações no GitHub.
+Importe um arquivo para continuar editando a base.
+</p>
+<div class="row">
+<button onclick="exportar()">⬇️ Exportar conhecimento.json</button>
+<label>
+Importar JSON
+<input type="file" accept=".json,application/json" onchange="importar(event)">
+</label>
+</div>
+<p id="total"></p>
+</div>
+</section>
+
+</main>
+
+<script>
+const STORAGE="noc_fust_conhecimento";
+let dados=[];
+let editando=null;
+
+function valido(x){
+return x && typeof x==="object" &&
+typeof x.pergunta==="string" &&
+typeof x.resposta==="string" &&
+typeof x.fabricante==="string" &&
+typeof x.categoria==="string" &&
+typeof x.comando==="string";
+}
+
+try{
+const salvos=JSON.parse(localStorage.getItem(STORAGE)||"[]");
+if(Array.isArray(salvos))dados=salvos.filter(valido);
+}catch(e){dados=[];}
+
+function persistir(){
+try{
+localStorage.setItem(STORAGE,JSON.stringify(dados));
+}catch(e){
+alert("Não foi possível salvar no navegador. Exporte a base para não perder as alterações.");
+}
+}
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+listar();
+}
+
+function limpar(){
+editando=null;
+["pergunta","resposta","comando"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("salvarBtn").textContent="➕ Adicionar conhecimento";
+}
+
+function salvar(){
+const item={
+fabricante:document.getElementById("fabricante").value,
+categoria:document.getElementById("categoria").value,
+pergunta:document.getElementById("pergunta").value.trim(),
+resposta:document.getElementById("resposta").value.trim(),
+comando:document.getElementById("comando").value.trim()
+};
+
+if(!item.pergunta||!item.resposta){
+alert("Preencha a pergunta e a resposta.");
+return;
+}
+
+if(editando===null){
+dados.push(item);
+}else{
+dados[editando]=item;
+}
+
+persistir();
+limpar();
+listar();
+alert("Conhecimento salvo neste navegador! Exporte o JSON para compartilhar.");
+}
+
+function editar(i){
+const x=dados[i];
+if(!x)return;
+editando=i;
+["fabricante","categoria","pergunta","resposta","comando"].forEach(k=>{
+document.getElementById(k).value=x[k];
+});
+document.getElementById("salvarBtn").textContent="💾 Salvar alteração";
+show("admin");
+window.scrollTo(0,0);
+}
+
+function excluir(i){
+if(!confirm("Deseja excluir este conhecimento?"))return;
+dados.splice(i,1);
+persistir();
+limpar();
+listar();
+}
+
+function listar(){
+const lista=document.getElementById("lista");
+const busca=(document.getElementById("pesquisa").value||"").toLowerCase();
+lista.replaceChildren();
+
+dados.forEach((x,i)=>{
+const texto=Object.values(x).join(" ").toLowerCase();
+if(!texto.includes(busca))return;
+
+const div=document.createElement("div");
+div.className="item";
+
+const titulo=document.createElement("h3");
+titulo.textContent=x.pergunta;
+
+const meta=document.createElement("p");
+meta.className="small";
+meta.textContent=x.fabricante+" | "+x.categoria;
+
+const resposta=document.createElement("pre");
+resposta.textContent=x.resposta;
+
+div.append(titulo,meta,resposta);
+
+if(x.comando){
+const cmd=document.createElement("pre");
+cmd.textContent="Comando:\n"+x.comando;
+div.appendChild(cmd);
+}
+
+const b1=document.createElement("button");
+b1.textContent="Editar";
+b1.onclick=()=>editar(i);
+
+const b2=document.createElement("button");
+b2.textContent="Excluir";
+b2.className="danger";
+b2.style.marginLeft="8px";
+b2.onclick=()=>excluir(i);
+
+div.append(b1,b2);
+lista.appendChild(div);
+});
+
+document.getElementById("total").textContent=
+"Total de conhecimentos cadastrados: "+dados.length;
+}
+
+function normalizar(t){
+return t.toLowerCase().normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"");
+}
+
+function tokens(t){
+return normalizar(t).split(/[^a-z0-9]+/)
+.filter(w=>w.length>2);
+}
+
+function mensagem(texto,tipo){
+const div=document.createElement("div");
+div.className="msg "+tipo;
+div.textContent=texto;
+const box=document.getElementById("messages");
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
+
+function perguntar(){
+const campo=document.getElementById("perguntaChat");
+const texto=campo.value.trim();
+if(!texto)return;
+
+mensagem(texto,"user");
+campo.value="";
+
+const fabricante=document.getElementById("fabricanteChat").value;
+const palavras=[...new Set(tokens(texto))];
+
+const resultados=dados
+.filter(x=>!fabricante||x.fabricante===fabricante)
+.map(x=>{
+const titulo=normalizar(x.pergunta);
+const corpo=normalizar(x.resposta+" "+x.categoria);
+let pontos=0;
+
+for(const palavra of palavras){
+if(titulo.includes(palavra))pontos+=3;
+if(corpo.includes(palavra))pontos+=1;
+}
+
+if(normalizar(x.pergunta)===normalizar(texto))pontos+=20;
+return {item:x,pontos};
+})
+.filter(x=>x.pontos>0)
+.sort((a,b)=>b.pontos-a.pontos);
+
+if(!resultados.length){
+mensagem("Não encontrei essa informação na base de conhecimento.\n\nSolicite ao administrador que cadastre o procedimento.","bot");
+return;
+}
+
+const x=resultados[0].item;
+let resposta="📚 PROCEDIMENTO ENCONTRADO\n\n";
+resposta+="Fabricante: "+x.fabricante+"\n";
+resposta+="Categoria: "+x.categoria+"\n\n";
+resposta+="Pergunta cadastrada:\n"+x.pergunta+"\n\n";
+resposta+="Resposta:\n"+x.resposta;
+
+if(x.comando)resposta+="\n\n💻 Comando CLI:\n"+x.comando;
+
+resposta+="\n\nObservação: resultado de pesquisa na base cadastrada, não uma resposta gerada por IA.";
+mensagem(resposta,"bot");
+}
+
+function exportar(){
+const blob=new Blob([JSON.stringify(dados,null,2)],{
+type:"application/json"
+});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="conhecimento.json";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function importar(event){
+const arquivo=event.target.files[0];
+if(!arquivo)return;
+
+try{
+const conteudo=JSON.parse(await arquivo.text());
+
+if(!Array.isArray(conteudo)||!conteudo.every(valido)){
+throw new Error("Formato inválido");
+}
+
+if(!confirm("Substituir a base local pelo conteúdo do arquivo?"))return;
+
+dados=conteudo;
+persistir();
+listar();
+alert("Base importada com sucesso!");
+}catch(e){
+alert("Não foi possível importar o arquivo JSON.");
+}
+event.target.value="";
+}
+
+async function carregarBasePublicada(){
+try{
+const resposta=await fetch("./conhecimento.json",{cache:"no-store"});
+if(!resposta.ok)return;
+
+const conteudo=await resposta.json();
+if(!Array.isArray(conteudo)||!conteudo.every(valido))return;
+
+const existeLocal=localStorage.getItem(STORAGE);
+if(!existeLocal){
+dados=conteudo;
+persistir();
+listar();
+}
+}catch(e){}
+}
+
+listar();
+carregarBasePublicada();
+</script>
+
+</body>
+</html>
