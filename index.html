@@ -3,395 +3,667 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOC FUST IA</title>
+<title>NOC FUST IA | Consulta Técnica</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0d1117;color:#e6edf3;font-family:Arial,sans-serif}
-header{background:#161b22;padding:20px;border-bottom:1px solid #30363d}
-h1{margin:0;color:#58a6ff;font-size:25px}
-header p{color:#8b949e;margin-bottom:0}
-nav{display:flex;gap:10px;padding:15px;background:#161b22;flex-wrap:wrap}
-button{background:#238636;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-nav button{background:#30363d}
-main{max-width:1000px;margin:25px auto;padding:15px}
-section{display:none}
-section.active{display:block}
-.card{background:#161b22;padding:20px;border:1px solid #30363d;border-radius:12px;margin-bottom:15px}
-input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;background:#0d1117;color:white;border:1px solid #30363d;border-radius:8px;font:inherit}
-textarea{min-height:100px;resize:vertical}
-.chatbox{height:350px;overflow:auto;background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:15px;margin-bottom:15px}
-.msg{padding:12px;margin:10px 0;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#1f6feb;margin-left:15%}
-.bot{background:#21262d;margin-right:10%}
-.item{padding:15px;border-bottom:1px solid #30363d}
-.item h3{color:#58a6ff}
-.small{color:#8b949e;font-size:13px}
-.danger{background:#da3633}
-.secondary{background:#30363d}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{margin:5px 0}
-pre{white-space:pre-wrap;overflow-wrap:anywhere}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #161b22;
+    padding: 20px;
+    border-bottom: 1px solid #30363d;
+}
+
+h1 {
+    margin: 0;
+    color: #58a6ff;
+    font-size: 25px;
+}
+
+header p {
+    color: #9da7b3;
+    margin-bottom: 0;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: #161b22;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #238636;
+    color: white;
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+}
+
+nav button {
+    background: #30363d;
+}
+
+nav button[aria-current="page"] {
+    background: #1f6feb;
+}
+
+main {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+.card {
+    background: #161b22;
+    padding: 20px;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    background: #0d1117;
+    color: white;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.chatbox {
+    height: 350px;
+    overflow: auto;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.msg {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #1f6feb;
+    margin-left: 15%;
+}
+
+.bot {
+    background: #21262d;
+    margin-right: 10%;
+}
+
+.item {
+    padding: 15px;
+    border-bottom: 1px solid #30363d;
+}
+
+.item h3 {
+    color: #58a6ff;
+}
+
+.small {
+    color: #9da7b3;
+    font-size: 13px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+}
+
+#estado {
+    margin: 0 0 12px;
+    color: #9da7b3;
+    font-size: 13px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🌐 NOC FUST IA</h1>
-<p>Assistente de Conhecimento Técnico | Redes e Telecomunicações</p>
+    <h1>🌐 NOC FUST IA</h1>
+    <p>
+        Assistente de Conhecimento Técnico |
+        Redes e Telecomunicações
+    </p>
 </header>
 
-<nav>
-<button onclick="show('chat')">💬 Chat Técnico</button>
-<button onclick="show('base')">📚 Conhecimentos</button>
+<nav aria-label="Navegação principal">
+    <button
+        type="button"
+        data-page="chat"
+        aria-current="page">
+        💬 Chat Técnico
+    </button>
+
+    <button
+        type="button"
+        data-page="base">
+        📚 Conhecimentos
+    </button>
 </nav>
 
 <main>
 
+<p id="estado" role="status" aria-live="polite">
+    Carregando base de conhecimento...
+</p>
+
+<!-- CHAT TÉCNICO -->
+
 <section id="chat" class="active">
-<div class="card">
-<h2>💬 Assistente Técnico</h2>
-<p class="small">Consulte os procedimentos cadastrados na base de conhecimento.</p>
 
-<div id="messages" class="chatbox">
-<div class="msg bot">Olá! Sou o NOC FUST IA.
+    <div class="card">
 
-Digite sua dúvida sobre redes, equipamentos, comandos ou procedimentos técnicos.</div>
-</div>
+        <h2>💬 Assistente Técnico</h2>
 
-<select id="fabricanteChat">
-<option value="">Todos os fabricantes</option>
-<option>Datacom</option>
-<option>Huawei</option>
-<option>Nokia</option>
-<option>Fortinet</option>
-<option>Omada</option>
-<option>Outros</option>
-</select>
+        <p class="small">
+            Consulte os procedimentos cadastrados na base
+            de conhecimento. As respostas são resultados
+            de pesquisa, não geradas por IA.
+        </p>
 
-<textarea id="perguntaChat" placeholder="Exemplo: Como verificar uma VLAN no Datacom?"></textarea>
+        <div
+            id="messages"
+            class="chatbox"
+            role="log"
+            aria-live="polite">
 
-<button onclick="perguntar()">Enviar pergunta ➤</button>
-</div>
+            <div class="msg bot">
+Olá! Sou o NOC FUST IA.
+
+Digite sua dúvida sobre redes, equipamentos,
+comandos ou procedimentos técnicos.
+            </div>
+
+        </div>
+
+        <label for="fabricanteChat">
+            Fabricante
+        </label>
+
+        <select id="fabricanteChat">
+            <option value="">Todos os fabricantes</option>
+            <option>Datacom</option>
+            <option>Huawei</option>
+            <option>Nokia</option>
+            <option>Fortinet</option>
+            <option>Omada</option>
+            <option>Outros</option>
+        </select>
+
+        <label for="perguntaChat">
+            Sua dúvida
+        </label>
+
+        <textarea
+            id="perguntaChat"
+            maxlength="20000"
+            placeholder="Exemplo: Como verificar uma VLAN no Datacom?">
+        </textarea>
+
+        <button type="button" id="enviar">
+            Enviar pergunta ➤
+        </button>
+
+    </div>
+
 </section>
+
+<!-- BASE DE CONHECIMENTO -->
 
 <section id="base">
-<div class="card">
-<h2>📚 Base de Conhecimento</h2>
-<input id="pesquisa" placeholder="Pesquisar dúvidas, comandos ou procedimentos..." oninput="listar()">
-<div id="lista"></div>
-</div>
-</section>
 
-<section id="admin">
-<div class="card">
-<h2>⚙️ Administração</h2>
-<p class="small">Cadastre informações para alimentar o assistente.</p>
+    <div class="card">
 
-<label>Fabricante</label>
-<select id="fabricante">
-<option>Datacom</option>
-<option>Huawei</option>
-<option>Nokia</option>
-<option>Fortinet</option>
-<option>Omada</option>
-<option>Outros</option>
-</select>
+        <h2>📚 Base de Conhecimento</h2>
 
-<label>Categoria</label>
-<select id="categoria">
-<option>Comandos CLI</option>
-<option>Troubleshooting</option>
-<option>GPON</option>
-<option>VLAN</option>
-<option>Roteamento</option>
-<option>Firewall</option>
-<option>Wi-Fi</option>
-<option>Procedimentos Gerais</option>
-</select>
+        <label for="pesquisa">
+            Pesquisar
+        </label>
 
-<label>Pergunta técnica</label>
-<input id="pergunta" placeholder="Exemplo: Como verificar uma VLAN?">
+        <input
+            id="pesquisa"
+            placeholder="Pesquisar dúvidas, comandos ou procedimentos...">
 
-<label>Resposta ou procedimento</label>
-<textarea id="resposta" placeholder="Descreva a solução passo a passo..."></textarea>
+        <p id="contagem" class="small"></p>
 
-<label>Comando CLI (opcional)</label>
-<textarea id="comando" placeholder="Cole o comando técnico aqui..."></textarea>
+        <div id="lista"></div>
 
-<button id="salvarBtn" onclick="salvar()">➕ Adicionar conhecimento</button>
-<button class="secondary" onclick="limpar()">Limpar formulário</button>
-</div>
+    </div>
 
-<div class="card">
-<h2>📦 Gerenciamento da base</h2>
-<p class="small">
-Exporte o arquivo JSON para publicar as atualizações no GitHub.
-Importe um arquivo para continuar editando a base.
-</p>
-<div class="row">
-<button onclick="exportar()">⬇️ Exportar conhecimento.json</button>
-<label>
-Importar JSON
-<input type="file" accept=".json,application/json" onchange="importar(event)">
-</label>
-</div>
-<p id="total"></p>
-</div>
 </section>
 
 </main>
 
 <script>
-const STORAGE="noc_fust_conhecimento";
-let dados=[];
-let editando=null;
+"use strict";
 
-function valido(x){
-return x && typeof x==="object" &&
-typeof x.pergunta==="string" &&
-typeof x.resposta==="string" &&
-typeof x.fabricante==="string" &&
-typeof x.categoria==="string" &&
-typeof x.comando==="string";
+// Base carregada do conhecimento.json
+let dados = [];
+
+// Atalho para localizar elementos
+const $ = id => document.getElementById(id);
+
+// Validação dos conhecimentos
+function valido(x) {
+    return x &&
+        typeof x === "object" &&
+        [
+            "fabricante",
+            "categoria",
+            "pergunta",
+            "resposta",
+            "comando"
+        ].every(k => typeof x[k] === "string");
 }
 
-try{
-const salvos=JSON.parse(localStorage.getItem(STORAGE)||"[]");
-if(Array.isArray(salvos))dados=salvos.filter(valido);
-}catch(e){dados=[];}
-
-function persistir(){
-try{
-localStorage.setItem(STORAGE,JSON.stringify(dados));
-}catch(e){
-alert("Não foi possível salvar no navegador. Exporte a base para não perder as alterações.");
-}
+// Normalização de texto
+function normalizar(t) {
+    return t.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
 }
 
-function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-listar();
+// Separação das palavras da pergunta
+function tokens(t) {
+    return normalizar(t)
+        .split(/[^a-z0-9]+/)
+        .filter(w => w.length > 2);
 }
 
-function limpar(){
-editando=null;
-["pergunta","resposta","comando"].forEach(id=>document.getElementById(id).value="");
-document.getElementById("salvarBtn").textContent="➕ Adicionar conhecimento";
+// Alternar entre Chat e Conhecimentos
+function show(id) {
+
+    document.querySelectorAll("main section")
+        .forEach(s => {
+            s.classList.toggle(
+                "active",
+                s.id === id
+            );
+        });
+
+    document.querySelectorAll("nav button")
+        .forEach(b => {
+
+            if (b.dataset.page === id) {
+                b.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+            } else {
+                b.removeAttribute("aria-current");
+            }
+
+        });
+
+    if (id === "base") {
+        listar();
+    }
 }
 
-function salvar(){
-const item={
-fabricante:document.getElementById("fabricante").value,
-categoria:document.getElementById("categoria").value,
-pergunta:document.getElementById("pergunta").value.trim(),
-resposta:document.getElementById("resposta").value.trim(),
-comando:document.getElementById("comando").value.trim()
-};
+// Eventos dos botões do menu
+document.querySelectorAll("nav button")
+    .forEach(b => {
 
-if(!item.pergunta||!item.resposta){
-alert("Preencha a pergunta e a resposta.");
-return;
+        b.addEventListener("click", () => {
+            show(b.dataset.page);
+        });
+
+    });
+
+// Listar conhecimentos cadastrados
+function listar() {
+
+    const lista = $("lista");
+
+    lista.replaceChildren();
+
+    const busca = normalizar(
+        $("pesquisa").value.trim()
+    );
+
+    const encontrados = dados.filter(x => {
+
+        const texto = normalizar(
+            Object.values(x).join(" ")
+        );
+
+        return texto.includes(busca);
+
+    });
+
+    $("contagem").textContent =
+        encontrados.length +
+        " conhecimento(s) encontrado(s).";
+
+    if (!encontrados.length) {
+
+        const p = document.createElement("p");
+
+        p.textContent =
+            "Nenhum procedimento encontrado.";
+
+        lista.appendChild(p);
+
+        return;
+    }
+
+    encontrados.forEach(x => {
+
+        const div = document.createElement("article");
+
+        div.className = "item";
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = x.pergunta;
+
+        const meta = document.createElement("p");
+
+        meta.className = "small";
+
+        meta.textContent =
+            x.fabricante + " | " + x.categoria;
+
+        const resposta = document.createElement("pre");
+
+        resposta.textContent = x.resposta;
+
+        div.append(
+            titulo,
+            meta,
+            resposta
+        );
+
+        // Exibir comando CLI, quando cadastrado
+        if (x.comando) {
+
+            const cmd = document.createElement("pre");
+
+            cmd.textContent =
+                "Comando CLI:\n" + x.comando;
+
+            div.appendChild(cmd);
+        }
+
+        lista.appendChild(div);
+
+    });
 }
 
-if(editando===null){
-dados.push(item);
-}else{
-dados[editando]=item;
+// Pesquisa na biblioteca
+$("pesquisa").addEventListener(
+    "input",
+    listar
+);
+
+// Adicionar mensagem ao chat
+function mensagem(texto, tipo) {
+
+    const div = document.createElement("div");
+
+    div.className = "msg " + tipo;
+
+    div.textContent = texto;
+
+    $("messages").appendChild(div);
+
+    $("messages").scrollTop =
+        $("messages").scrollHeight;
 }
 
-persistir();
-limpar();
-listar();
-alert("Conhecimento salvo neste navegador! Exporte o JSON para compartilhar.");
+// Processar pergunta técnica
+function perguntar() {
+
+    const texto = $("perguntaChat").value.trim();
+
+    if (!texto) {
+        return;
+    }
+
+    mensagem(texto, "user");
+
+    $("perguntaChat").value = "";
+
+    const fabricante = $("fabricanteChat").value;
+
+    const palavras = [
+        ...new Set(tokens(texto))
+    ];
+
+    // Procurar procedimentos relacionados
+    const resultados = dados
+
+        .filter(x =>
+            !fabricante ||
+            x.fabricante === fabricante
+        )
+
+        .map(x => {
+
+            const titulo = normalizar(x.pergunta);
+
+            const corpo = normalizar(
+                x.resposta + " " + x.categoria
+            );
+
+            let pontos = 0;
+
+            for (const palavra of palavras) {
+
+                if (titulo.includes(palavra)) {
+                    pontos += 3;
+                }
+
+                if (corpo.includes(palavra)) {
+                    pontos += 1;
+                }
+
+            }
+
+            // Priorizar perguntas idênticas
+            if (titulo === normalizar(texto)) {
+                pontos += 20;
+            }
+
+            return {
+                item: x,
+                pontos
+            };
+
+        })
+
+        .filter(x => x.pontos > 0)
+
+        .sort((a, b) =>
+            b.pontos - a.pontos
+        );
+
+    // Nenhum resultado
+    if (!resultados.length) {
+
+        mensagem(
+            "Não encontrei essa informação na base de conhecimento.\n\n" +
+            "Solicite ao administrador que cadastre o procedimento.",
+            "bot"
+        );
+
+        return;
+    }
+
+    // Melhor resultado encontrado
+    const x = resultados[0].item;
+
+    let resposta =
+        "📚 PROCEDIMENTO ENCONTRADO\n\n";
+
+    resposta +=
+        "Fabricante: " + x.fabricante + "\n";
+
+    resposta +=
+        "Categoria: " + x.categoria + "\n\n";
+
+    resposta +=
+        "Pergunta cadastrada:\n" +
+        x.pergunta + "\n\n";
+
+    resposta +=
+        "Resposta:\n" + x.resposta;
+
+    // Adicionar comando CLI
+    if (x.comando) {
+
+        resposta +=
+            "\n\n💻 Comando CLI:\n" +
+            x.comando;
+
+    }
+
+    resposta +=
+        "\n\nObservação: resultado de pesquisa " +
+        "na base cadastrada, não uma resposta " +
+        "gerada por IA. Confira modelo e firmware " +
+        "antes de executar comandos.";
+
+    mensagem(resposta, "bot");
 }
 
-function editar(i){
-const x=dados[i];
-if(!x)return;
-editando=i;
-["fabricante","categoria","pergunta","resposta","comando"].forEach(k=>{
-document.getElementById(k).value=x[k];
-});
-document.getElementById("salvarBtn").textContent="💾 Salvar alteração";
-show("admin");
-window.scrollTo(0,0);
+// Botão Enviar
+$("enviar").addEventListener(
+    "click",
+    perguntar
+);
+
+// Enviar com Enter
+$("perguntaChat").addEventListener(
+    "keydown",
+    e => {
+
+        if (
+            e.key === "Enter" &&
+            !e.shiftKey
+        ) {
+
+            e.preventDefault();
+
+            perguntar();
+
+        }
+
+    }
+);
+
+// Carregar a base publicada no GitHub
+async function carregarBasePublicada() {
+
+    try {
+
+        const resposta = await fetch(
+            "./conhecimento.json",
+            {
+                cache: "no-store"
+            }
+        );
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                "HTTP " + resposta.status
+            );
+
+        }
+
+        const conteudo = await resposta.json();
+
+        if (
+            !Array.isArray(conteudo) ||
+            !conteudo.every(valido)
+        ) {
+
+            throw new Error(
+                "Formato inválido"
+            );
+
+        }
+
+        // Atualizar base em memória
+        dados = conteudo;
+
+        listar();
+
+        $("estado").textContent =
+            "Base publicada carregada: " +
+            dados.length +
+            " conhecimento(s).";
+
+    } catch (e) {
+
+        dados = [];
+
+        listar();
+
+        $("estado").textContent =
+            "Não foi possível carregar conhecimento.json. " +
+            "Verifique se o arquivo está publicado no GitHub Pages.";
+
+    }
+
 }
 
-function excluir(i){
-if(!confirm("Deseja excluir este conhecimento?"))return;
-dados.splice(i,1);
-persistir();
-limpar();
-listar();
-}
-
-function listar(){
-const lista=document.getElementById("lista");
-const busca=(document.getElementById("pesquisa").value||"").toLowerCase();
-lista.replaceChildren();
-
-dados.forEach((x,i)=>{
-const texto=Object.values(x).join(" ").toLowerCase();
-if(!texto.includes(busca))return;
-
-const div=document.createElement("div");
-div.className="item";
-
-const titulo=document.createElement("h3");
-titulo.textContent=x.pergunta;
-
-const meta=document.createElement("p");
-meta.className="small";
-meta.textContent=x.fabricante+" | "+x.categoria;
-
-const resposta=document.createElement("pre");
-resposta.textContent=x.resposta;
-
-div.append(titulo,meta,resposta);
-
-if(x.comando){
-const cmd=document.createElement("pre");
-cmd.textContent="Comando:\n"+x.comando;
-div.appendChild(cmd);
-}
-
-const b1=document.createElement("button");
-b1.textContent="Editar";
-b1.onclick=()=>editar(i);
-
-const b2=document.createElement("button");
-b2.textContent="Excluir";
-b2.className="danger";
-b2.style.marginLeft="8px";
-b2.onclick=()=>excluir(i);
-
-div.append(b1,b2);
-lista.appendChild(div);
-});
-
-document.getElementById("total").textContent=
-"Total de conhecimentos cadastrados: "+dados.length;
-}
-
-function normalizar(t){
-return t.toLowerCase().normalize("NFD")
-.replace(/[\u0300-\u036f]/g,"");
-}
-
-function tokens(t){
-return normalizar(t).split(/[^a-z0-9]+/)
-.filter(w=>w.length>2);
-}
-
-function mensagem(texto,tipo){
-const div=document.createElement("div");
-div.className="msg "+tipo;
-div.textContent=texto;
-const box=document.getElementById("messages");
-box.appendChild(div);
-box.scrollTop=box.scrollHeight;
-}
-
-function perguntar(){
-const campo=document.getElementById("perguntaChat");
-const texto=campo.value.trim();
-if(!texto)return;
-
-mensagem(texto,"user");
-campo.value="";
-
-const fabricante=document.getElementById("fabricanteChat").value;
-const palavras=[...new Set(tokens(texto))];
-
-const resultados=dados
-.filter(x=>!fabricante||x.fabricante===fabricante)
-.map(x=>{
-const titulo=normalizar(x.pergunta);
-const corpo=normalizar(x.resposta+" "+x.categoria);
-let pontos=0;
-
-for(const palavra of palavras){
-if(titulo.includes(palavra))pontos+=3;
-if(corpo.includes(palavra))pontos+=1;
-}
-
-if(normalizar(x.pergunta)===normalizar(texto))pontos+=20;
-return {item:x,pontos};
-})
-.filter(x=>x.pontos>0)
-.sort((a,b)=>b.pontos-a.pontos);
-
-if(!resultados.length){
-mensagem("Não encontrei essa informação na base de conhecimento.\n\nSolicite ao administrador que cadastre o procedimento.","bot");
-return;
-}
-
-const x=resultados[0].item;
-let resposta="📚 PROCEDIMENTO ENCONTRADO\n\n";
-resposta+="Fabricante: "+x.fabricante+"\n";
-resposta+="Categoria: "+x.categoria+"\n\n";
-resposta+="Pergunta cadastrada:\n"+x.pergunta+"\n\n";
-resposta+="Resposta:\n"+x.resposta;
-
-if(x.comando)resposta+="\n\n💻 Comando CLI:\n"+x.comando;
-
-resposta+="\n\nObservação: resultado de pesquisa na base cadastrada, não uma resposta gerada por IA.";
-mensagem(resposta,"bot");
-}
-
-function exportar(){
-const blob=new Blob([JSON.stringify(dados,null,2)],{
-type:"application/json"
-});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="conhecimento.json";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-async function importar(event){
-const arquivo=event.target.files[0];
-if(!arquivo)return;
-
-try{
-const conteudo=JSON.parse(await arquivo.text());
-
-if(!Array.isArray(conteudo)||!conteudo.every(valido)){
-throw new Error("Formato inválido");
-}
-
-if(!confirm("Substituir a base local pelo conteúdo do arquivo?"))return;
-
-dados=conteudo;
-persistir();
-listar();
-alert("Base importada com sucesso!");
-}catch(e){
-alert("Não foi possível importar o arquivo JSON.");
-}
-event.target.value="";
-}
-
-async function carregarBasePublicada(){
-try{
-const resposta=await fetch("./conhecimento.json",{cache:"no-store"});
-if(!resposta.ok)return;
-
-const conteudo=await resposta.json();
-if(!Array.isArray(conteudo)||!conteudo.every(valido))return;
-
-dados = conteudo;
-listar();
-
-}catch(e){}
-}
-
-listar();
+// Inicialização do sistema
 carregarBasePublicada();
+
 </script>
 
 </body>
