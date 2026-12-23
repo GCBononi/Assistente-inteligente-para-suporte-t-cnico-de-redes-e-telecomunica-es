@@ -1,0 +1,16 @@
+[
+  {
+    "fabricante": "Datacom",
+    "categoria": "VLAN",
+    "pergunta": "Como verificar uma VLAN?",
+    "resposta": "Identifique o modelo do equipamento, verifique a existência da VLAN e consulte as interfaces associadas a ela.",
+    "comando": ""
+  },
+  {
+    "fabricante": "Datacom",
+    "categoria": "Troubleshooting",
+    "pergunta": "Qual vlan eu uso no SWA?",
+    "resposta": "Use a vlan secundária",
+    "comando": ""
+  }
+]
