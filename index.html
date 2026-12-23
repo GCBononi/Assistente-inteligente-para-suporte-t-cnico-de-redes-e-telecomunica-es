@@ -385,12 +385,9 @@ if(!resposta.ok)return;
 const conteudo=await resposta.json();
 if(!Array.isArray(conteudo)||!conteudo.every(valido))return;
 
-const existeLocal=localStorage.getItem(STORAGE);
-if(!existeLocal){
-dados=conteudo;
-persistir();
+dados = conteudo;
 listar();
-}
+
 }catch(e){}
 }
 
